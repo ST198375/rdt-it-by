@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юридическая информация — RDT-IT.by</title>
+<meta name="description" content="Реквизиты ООО «РДТ-ГРУПП» и политика в отношении обработки персональных данных сайта rdt-it.by.">
+<link rel="canonical" href="https://rdt-it.by/legal/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+/* =========================================================
+   PREMIER MENU — TILDA T123
+   Dropdown вынесен из header, чтобы blur работал корректно
+========================================================= */
+
+#pm-menu {
+  --header-top: 20px;
+
+  --header-bg: rgba(0, 0, 0, 0.40);
+  --dropdown-bg: rgba(0, 0, 0, 0.38);
+  --button-bg: rgba(0, 0, 0, 0.55);
+
+  --header-blur: 24px;
+  --dropdown-blur: 40px;
+
+  --radius: 40px;
+  --white: #ffffff;
+
+  --transition-fast: 0.16s ease;
+  --transition-ui: 0.20s ease;
+}
+
+#pm-menu,
+#pm-menu * {
+  box-sizing: border-box;
+}
+
+#pm-menu a {
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   PAGE OVERLAY
+========================================================= */
+
+#pm-menu .pm-page-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9980;
+
+  background: rgba(0, 0, 0, 0.18);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.18s ease,
+    visibility 0.18s ease;
+}
+
+#pm-menu.pm-dropdown-open .pm-page-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+#pm-menu .pm-header {
+  position: fixed;
+
+  top: var(--header-top);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 10000;
+
+  width: max-content;
+  max-width: calc(100vw - 32px);
+
+  height: 80px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  padding: 20px;
+
+  background: var(--header-bg);
+
+  backdrop-filter: blur(var(--header-blur));
+  -webkit-backdrop-filter: blur(var(--header-blur));
+
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.12);
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+#pm-menu .pm-logo {
+  flex: 0 0 auto;
+
+  width: 200px;
+
+  display: flex;
+  align-items: center;
+}
+
+#pm-menu .pm-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+#pm-menu .pm-navigation {
+  display: flex;
+  align-items: center;
+
+  gap: 32px;
+
+  height: 100%;
+
+  margin-left: 42px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+#pm-menu .pm-nav-link,
+#pm-menu .pm-dropdown-trigger {
+  display: flex;
+  align-items: center;
+
+  color: var(--white);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size:18px;
+  font-weight: 400;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    opacity var(--transition-ui);
+}
+
+#pm-menu .pm-nav-link:hover,
+#pm-menu .pm-dropdown-trigger:hover {
+  opacity: 0.72;
+}
+
+
+/* =========================================================
+   DROPDOWN TRIGGERS
+========================================================= */
+
+#pm-menu .pm-dropdown-trigger {
+  gap: 7px;
+  height: 100%;
+}
+
+#pm-menu .pm-arrow {
+  width: 4px;
+  height: 4px;
+
+  flex: 0 0 auto;
+
+  margin-top: -2px;
+
+  border-right: 1px solid rgba(255,255,255,0.50);
+  border-bottom: 1px solid rgba(255,255,255,0.50);
+
+  transform: rotate(45deg);
+
+  transform-origin: center;
+
+  transition:
+    transform var(--transition-ui);
+}
+
+#pm-menu .pm-dropdown-trigger.is-active .pm-arrow {
+  transform:
+    rotate(225deg)
+    translate(-1px,-1px);
+}
+
+
+/* =========================================================
+   CTA — ПОДОБРАТЬ СКЛАД
+========================================================= */
+
+#pm-menu .pm-warehouse {
+  flex: 0 0 auto;
+
+  height: 54px;
+
+  /* ширина теперь только по содержимому */
+  min-width: 0;
+  width: auto;
+
+  margin-left: 38px;
+
+  /* 24px слева и справа */
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  background: var(--button-bg);
+
+  border-radius:  10px;
+
+  color: #fff;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  /* текст 14px */
+  font-size:18px;
+  font-weight: 400;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  transition:
+    background var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+#pm-menu .pm-warehouse:hover {
+  background: rgba(0, 0, 0, 0.72);
+  transform: translateY(-1px);
+}
+
+#pm-menu .pm-plus {
+  font-size:18px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+
+/* =========================================================
+   EXTERNAL DROPDOWNS
+   ВАЖНО: они НЕ находятся внутри header
+========================================================= */
+
+#pm-menu .pm-dropdown {
+  position: fixed;
+
+  z-index: 10001;
+
+  width: 280px;
+  padding: 12px 0;
+
+  background: var(--dropdown-bg);
+
+  backdrop-filter:
+    blur(var(--dropdown-blur))
+    saturate(130%);
+
+  -webkit-backdrop-filter:
+    blur(var(--dropdown-blur))
+    saturate(130%);
+
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 10px;
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate3d(0,-4px,0);
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+
+  will-change:
+    opacity,
+    transform;
+}
+
+#pm-menu .pm-dropdown.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translate3d(0,0,0);
+}
+
+
+/* =========================================================
+   DROPDOWN LINKS
+========================================================= */
+
+#pm-menu .pm-dropdown-link {
+  position: relative;
+
+  width: 100%;
+    /* было 82px */
+  min-height: 58px;
+
+  /* меньше вертикальные отступы */
+  padding: 12px 24px 12px 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  color: #fff;
+
+  text-align: left;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size:18px;
+  font-weight: 400;
+  line-height: 1.25;
+
+  white-space: normal;
+
+  transition:
+    background 0.14s ease;
+}
+
+#pm-menu .pm-dropdown-link:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+#pm-menu .pm-dropdown-link:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  left: 32px;
+  right: 24px;
+  bottom: 0;
+
+  height: 1px;
+
+  background: rgba(255,255,255,0.06);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1350px) {
+
+  #pm-menu .pm-header {
+    max-width: calc(100vw - 24px);
+    padding: 0 20px;
+  }
+
+  #pm-menu .pm-logo {
+    width: 190px;
+  }
+
+  #pm-menu .pm-navigation {
+    gap: 27px;
+    margin-left: 28px;
+  }
+
+  #pm-menu .pm-nav-link,
+  #pm-menu .pm-dropdown-trigger {
+    font-size:18px;
+  }
+
+  #pm-menu .pm-warehouse {
+    min-width: 245px;
+    margin-left: 25px;
+    font-size:18px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  #pm-menu .pm-header {
+    height: 72px;
+  }
+
+  #pm-menu .pm-logo {
+    width: 160px;
+  }
+
+  #pm-menu .pm-navigation {
+    gap: 18px;
+    margin-left: 20px;
+  }
+
+  #pm-menu .pm-nav-link,
+  #pm-menu .pm-dropdown-trigger {
+    font-size:18px;
+  }
+
+  #pm-menu .pm-warehouse {
+    min-width: 210px;
+    height: 50px;
+
+    margin-left: 18px;
+    padding: 0 18px;
+
+    font-size:18px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+  #pm-menu .pm-header {
+    top: 16px;
+
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+
+    height: 64px;
+
+    padding: 0 15px;
+
+    border-radius: 10px;
+  }
+
+  #pm-menu .pm-logo {
+    width: 140px;
+  }
+
+  #pm-menu .pm-navigation {
+    display: none;
+  }
+
+  #pm-menu .pm-warehouse {
+    margin-left: auto;
+
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    font-size: 0;
+  }
+
+  #pm-menu .pm-plus {
+    font-size:34px;
+  }
+
+  #pm-menu .pm-dropdown {
+    display: none;
+  }
+
+}
+
+@media (max-width: 400px) {
+
+  #pm-menu .pm-logo {
+    width: 120px;
+  }
+
+}
+</style>
+<style id="dara-it-header-layout">
+#pm-menu .pm-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: 24px;
+  width: min(1113px, calc(100vw - 32px));
+  padding: 14px 20px;
+}
+#pm-menu .pm-logo {
+  width: auto;
+  padding: 0 16px;
+  justify-content: center;
+  justify-self: center;
+}
+#pm-menu .pm-logo img.dara-it-logo-img {
+  display: block;
+  width: 160px; height: 90px; object-fit: cover; border-radius: 12px;
+}
+#pm-menu .pm-navigation {
+  margin-left: 0;
+  height: 100%;
+  gap: 32px;
+}
+#pm-menu .pm-navigation--left { justify-content: flex-end; }
+#pm-menu .pm-navigation--right { justify-content: flex-start; }
+
+@media (max-width: 1350px) {
+  #pm-menu .pm-header {
+    width: min(1113px, calc(100vw - 24px));
+    padding: 14px 20px;
+  }
+  #pm-menu .pm-logo img.dara-it-logo-img { width: 160px; height: 90px; }
+  #pm-menu .pm-navigation { gap: 27px; }
+}
+@media (max-width: 1050px) {
+  #pm-menu .pm-header {
+    height: 72px;
+    padding: 12px 20px;
+  }
+  #pm-menu .pm-logo img.dara-it-logo-img { width: 140px; height: 79px; }
+  #pm-menu .pm-navigation { gap: 18px; }
+}
+@media (max-width: 760px) {
+  #pm-menu .pm-header {
+    display: flex;
+    justify-content: center;
+    height: 64px;
+    padding: 10px 15px;
+  }
+  #pm-menu .pm-navigation { display: none; }
+  #pm-menu .pm-logo { padding: 0; }
+  #pm-menu .pm-logo img.dara-it-logo-img { width: 120px; height: 68px; }
+}
+@media (max-width: 400px) {
+  #pm-menu .pm-logo img.dara-it-logo-img { width: 108px; height: 61px; }
+}
+</style>
+<style id="aiva-menu-bg">html body #pm-menu .pm-header{background:rgba(0,0,0,0.55) !important;}</style>
+<style id="aiva-nav-trim">#pm-menu .pm-navigation--left{justify-content:flex-start !important}#pm-menu .pm-navigation--right{justify-content:flex-end !important}#pm-menu .pm-navigation a{color:#fff !important}</style>
+<style id="aiva-nav-inner">#pm-menu .pm-navigation--left{justify-content:flex-end !important}#pm-menu .pm-navigation--right{justify-content:flex-start !important}</style>
+<style id="aiva-hero-footer2">
+html body #rec3750052201{display:none !important;}
+html body #rec3469024901{display:none !important;}
+
+.aiva-hero2{background-image:url("img/aiva/hero_smart_industry.webp");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;padding:120px 0 40px;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.aiva-hero2__inner{max-width:1113px;margin:0 auto;display:flex;gap:24px;align-items:stretch;box-sizing:border-box}
+.aiva-hero2__cards{flex:0 0 calc(50% - 12px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;aspect-ratio:1/1}
+.aiva-hero2__card{position:relative;margin:0;min-height:0;border-radius:10px;overflow:hidden;background:#1b2430}
+.aiva-hero2__card img{width:100%;height:100%;object-fit:cover;display:block;opacity:.7}
+.aiva-hero2__card span{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-size:16px;font-weight:600;line-height:1.25;text-align:center;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0))}
+.aiva-hero2__plate{flex:1 1 auto;background:rgba(0,0,0,.34);border:0;border-radius:10px;padding:20px;-webkit-backdrop-filter:blur(25px);backdrop-filter:blur(25px);align-self:stretch;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+.aiva-hero2__title{margin:0;font-size:clamp(26px,2.9vw,40px);line-height:1.08;font-weight:400;text-align:center}
+.aiva-hero2__sub{font-size:clamp(14px,1.45vw,20px);line-height:1.25;color:rgba(255,255,255,.86);margin:8px 0 0;text-align:center}
+.aiva-hero2__points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,.9vw,16px) 20px}
+.aiva-hero2__points li{position:relative;padding-left:16px;font-size:clamp(11.5px,1.05vw,15.5px);line-height:1.35;color:rgba(255,255,255,.92)}
+
+.aiva-hero2__cta{margin-top:0;padding-top:0}
+.aiva-hero2__cta .lead-cp__button{display:block !important;width:100% !important;box-sizing:border-box !important;
+  padding:14px 18px !important;border-radius:10px !important;background:#c30819 !important;color:#fff !important;
+  text-align:center;text-decoration:none;font-size:15px;font-weight:700;line-height:1.25;white-space:normal;
+  box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+.aiva-hero2__points li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#ee1d24}
+
+.aiva-footer2{background:linear-gradient(0.75turn,rgba(81,96,128,1) 0%,rgba(13,19,28,1) 100%);color:#fff;font-family:Arial,Helvetica,sans-serif;padding:30px 0}
+.aiva-footer2__inner{max-width:1113px;margin:0 auto;display:flex;gap:24px;align-items:flex-start;justify-content:space-between;padding:0;box-sizing:border-box}
+.aiva-footer2__brand{flex:1 1 auto;font-size:14px;line-height:1.5;color:rgba(255,255,255,.8)}
+.aiva-footer2__brand img{height:90px;width:auto;margin-bottom:14px}
+.aiva-footer2__contacts{flex:0 0 320px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75)}
+.aiva-footer2__contacts a{color:#fff;text-decoration:none}
+.aiva-footer2__copy{margin:18px auto 0;max-width:1113px;padding:0;box-sizing:border-box;text-align:center;font-size:14px;color:rgba(255,255,255,.8)}
+
+@media (min-width:1200px){
+  .aiva-hero2__inner{height:528px}
+  .aiva-hero2__cards{height:100%;aspect-ratio:auto}
+  .aiva-hero2__plate{height:100%}
+}
+@media (max-width:1199px){
+  .aiva-hero2{padding-top:100px}
+  .aiva-hero2__inner{grid-template-columns:1fr;gap:20px}
+  .aiva-hero2__title{font-size:32px}
+  .aiva-hero2__sub{font-size:18px}
+}
+@media (max-width:860px){
+  .aiva-hero2,.aiva-footer2{display:none !important;}
+}
+</style>
+<style id="aiva-footer-zoom">.aiva-footer2__inner{max-width:calc(1113px * var(--zoom,1)) !important;width:100% !important;margin:0 auto !important;padding:0 !important;box-sizing:border-box !important}.aiva-footer2__copy{max-width:calc(1113px * var(--zoom,1)) !important;margin-left:auto !important;margin-right:auto !important}</style>
+<style id="aiva-footer-row">.aiva-footer2__inner{display:flex !important;align-items:flex-start !important;gap:24px !important}.aiva-footer2__logo{flex:0 0 auto !important;height:90px !important;width:auto !important;margin:0 !important}.aiva-footer2__brand img{display:none !important}.aiva-footer2__brand{flex:1 1 auto !important;margin:0 !important}</style>
+
+<style id="legal-page-css">
+html,body{margin:0;padding:0;background:#ffffff;}
+body{font-family:Arial,Helvetica,sans-serif;color:#1f2733;-webkit-font-smoothing:antialiased;}
+.legal{max-width:1113px;margin:0 auto;padding:150px 0 100px;}
+.legal h1{font-size:40px;line-height:1.16;font-weight:700;margin:0 0 18px;color:#0f1722;}
+.legal .legal-lead{font-size:18px;line-height:1.5;color:#5a6b80;margin:0 0 40px;}
+.legal h2{font-size:22px;line-height:1.3;font-weight:700;margin:44px 0 14px;color:#0f1722;}
+.legal p{font-size:16px;line-height:1.62;margin:0 0 12px;color:#2b3648;}
+.legal .req{width:100%;border-collapse:collapse;margin:8px 0 8px;}
+.legal .req td{border-bottom:1px solid #e3e8ef;padding:11px 0;font-size:16px;line-height:1.45;vertical-align:top;}
+.legal .req td:first-child{width:300px;padding-right:24px;color:#5a6b80;}
+.legal .legal-note{font-size:14px;color:#7b8798;margin-top:18px;}
+@media (max-width:1199px){
+ .legal{padding:130px 20px 80px;}
+ .legal h1{font-size:34px;}
+ .legal .req td:first-child{width:240px;}
+}
+@media (max-width:760px){
+ .legal{padding:110px 16px 64px;}
+ .legal h1{font-size:28px;}
+ .legal h2{font-size:20px;}
+ .legal .req td{display:block;width:auto;border:0;padding:2px 0;}
+ .legal .req td:first-child{width:auto;padding-top:12px;color:#7b8798;}
+ .legal .req tr{display:block;border-bottom:1px solid #e3e8ef;padding-bottom:10px;}
+}
+</style>
+</head>
+<body>
+<div id="pm-menu">
+  <div class="pm-page-overlay"></div>
+  <header class="pm-header">
+    <nav class="pm-navigation pm-navigation--left"><a href="../index.html#ai-search">Продажи</a><a href="../index.html#ai-search-2">ФОТ</a><a href="../index.html#ai-search-3">Промышленность</a><a href="../index.html#ai-search-4">Разработаем ПО</a></nav>
+    <a class="pm-logo" href="../index.html"><img class="dara-it-logo-img" src="../img/dara-it/logo_dara_it_header_256.webp" alt="RDT-IT.by" width="160" height="90"/></a>
+    <nav class="pm-navigation pm-navigation--right"><a href="../index.html#aiva-proofs">Кейсы</a><a href="../legal/index.html">Юридическая информация</a><a href="../index.html#aiva-footer2">Контакты</a></nav>
+  </header>
+</div>
+<main class="legal">
+  <h1>Юридическая информация</h1>
+  <p class="legal-lead">Реквизиты оператора сайта rdt-it.by и политика в отношении обработки персональных данных.</p>
+
+  <h2>Реквизиты</h2>
+  <table class="req">
+<tr><td>Полное наименование</td><td>Общество с ограниченной ответственностью «РДТ-ГРУПП»</td></tr>
+<tr><td>Сокращённое наименование</td><td>ООО «РДТ-ГРУПП»</td></tr>
+<tr><td>УНП</td><td>791280218</td></tr>
+
+<tr><td>Юридический адрес</td><td>223610, г. Слуцк, ул. Ленина, 292Е, пом. 1</td></tr>
+<tr><td>Руководитель</td><td>Директор Шавалеев Станислав Салаватович</td></tr>
+<tr><td>Телефоны</td><td><a href="tel:+375447433347">+375 (44) 743-33-47</a><br><a href="tel:+375256542361">+375 (25) 654-23-61</a></td></tr>
+    <tr><td>Электронная почта</td><td>rdtgroup@mail.ru</td></tr>
+<tr><td>Сайт</td><td>https://rdt-it.by/</td></tr>
+  </table>
+
+  <h2>Политика в отношении обработки персональных данных</h2>
+<h2>1. ОБЩИЕ ПОЛОЖЕНИЯ</h2>
+<p>1.1. Настоящая Политика в отношении обработки персональных данных (далее — Политика) разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных» (далее — Закон № 99-З) и определяет порядок обработки и защиты персональных данных, которые собирает и обрабатывает Общество с ограниченной ответственностью «РДТ-ГРУПП», УНП 791280218, зарегистрированное по адресу: 223610, г. Слуцк, ул. Ленина, 292Е, пом. 1 (далее — Оператор), на сайте https://rdt-it.by/ (далее — Сайт).</p>
+<p>1.2. Политика применяется ко всей информации, которую Оператор может получить о Пользователях Сайта: при заполнении форм заявки, обратной связи, при направлении сообщений по указанным на Сайте контактам, а также при использовании Сайта и его сервисов.</p>
+<p>1.3. Политика публикуется в свободном доступе на Сайте в соответствии с ч. 2 ст. 18.1 Закона № 99-З и предоставляется для ознакомления в каждом месте сбора персональных данных.</p>
+<p>1.4. Цель Политики — обеспечение защиты прав и свобод Пользователей при обработке их персональных данных, включая защиту прав на неприкосновенность частной жизни, личную и семейную тайну.</p>
+<p>1.5. Политика не может содержать положения, ограничивающие права и свободы Пользователя, а также положения, допускающие в качестве условия заключения договора или выражения согласия бездействие Пользователя.</p>
+<p>1.6. Оператор не проверяет достоверность персональных данных, предоставляемых Пользователем, и исходит из того, что Пользователь предоставляет достоверные и достаточные данные, а также поддерживает их в актуальном состоянии. Пользователь обязуется сообщать Оператору об изменении своих персональных данных.</p>
+<p>1.7. Оператор обрабатывает только те персональные данные, которые отвечают целям их обработки. Содержание и объём обрабатываемых данных соответствуют заявленным целям, избыточность не допускается.</p>
+<p>1.8. Персональные данные обрабатываются только лиц, достигших 18 лет. Оператор не осуществляет обработку персональных данных несовершеннолетних.</p>
+<p>1.9. Оператор не обрабатывает специальные категории персональных данных (раса, национальность, политические взгляды, религиозные убеждения, состояние здоровья, интимная жизнь, судимость) и биометрические персональные данные.</p>
+<p>1.10. При несогласии с условиями Политики Пользователь обязан прекратить использование Сайта.</p>
+<h2>2. ОСНОВНЫЕ ТЕРМИНЫ</h2>
+<p>2.1. Персональные данные — любая информация, относящаяся к прямо или косвенно определённому или определяемому физическому лицу (субъекту персональных данных).</p>
+<p>2.2. Обработка персональных данных — любое действие (операция) или совокупность действий с персональными данными, совершаемых с использованием средств автоматизации или без их использования, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление, доступ), обезличивание, блокирование, удаление, уничтожение.</p>
+<p>2.3. Оператор — юридическое лицо или индивидуальный предприниматель, самостоятельно или совместно с другими лицами организующие и (или) осуществляющие обработку персональных данных, а также определяющие цели и состав обрабатываемых данных.</p>
+<p>2.4. Пользователь — посетитель Сайта, использующий его сервисы и (или) предоставивший свои персональные данные Оператору.</p>
+<p>2.5. Сайт — совокупность страниц, доступных по адресу https://rdt-it.by/.</p>
+<p>2.6. Cookie — фрагмент данных, отправленный сервером Оператора и хранимый на устройстве Пользователя.</p>
+<h2>3. СОСТАВ ОБРАБАТЫВАЕМЫХ ПЕРСОНАЛЬНЫХ ДАННЫХ</h2>
+<p>3.1. Оператор обрабатывает следующие персональные данные, предоставляемые Пользователем добровольно при заполнении форм на Сайте (поля формы: «Имя», «Телефон», «Сайт организации»):</p>
+<p>— имя (либо имя и фамилия);</p>
+<p>— номер телефона;</p>
+<p>— адрес электронной почты (если указан Пользователем);</p>
+<p>— наименование и адрес сайта организации (если указаны Пользователем);</p>
+<p>— иные сведения, которые Пользователь сообщает о себе в свободной форме при обращении.</p>
+<p>3.2. Оператор также обрабатывает технические данные, автоматически передаваемые браузером Пользователя при посещении Сайта: IP-адрес, данные cookie, сведения о браузере и операционной системе, тип устройства, адрес запрошенной страницы, дата и время обращения, источник перехода.</p>
+<p>3.3. Оператор не собирает данные, не необходимые для указанных в разделе 4 целей.</p>
+<h2>4. ЦЕЛИ И ПРАВОВЫЕ ОСНОВАНИЯ ОБРАБОТКИ</h2>
+<p>4.1. Обработка персональных данных ограничивается достижением конкретных, заранее определённых и законных целей. Не допускается обработка, несовместимая с целями сбора.</p>
+<p>4.2. Цели обработки:</p>
+<p>1) установление обратной связи с Пользователем: обработка заявки, консультирование, подготовка и направление коммерческого предложения, ответы на запросы;</p>
+<p>2) заключение и исполнение договора, стороной которого является Пользователь или лицо, в интересах которого он действует;</p>
+<p>3) направление информационных и рекламных сообщений — только при наличии отдельного согласия Пользователя;</p>
+<p>4) обеспечение работы Сайта, анализ посещаемости и улучшение качества Сайта и его сервисов (обезличенные данные, cookie).</p>
+<p>4.3. Правовые основания обработки (ст. 6 Закона № 99-З):</p>
+<p>— согласие Пользователя на обработку персональных данных (п. 1 ч. 1 ст. 6), выражаемое путём проставления отметки в поле согласия и нажатия кнопки отправки формы;</p>
+<p>— исполнение договора, стороной которого является субъект персональных данных (п. 5 ч. 1 ст. 6);</p>
+<p>— исполнение обязанностей, возложенных на Оператора законодательством Российской Федерации (п. 2 ч. 1 ст. 6), в том числе в области бухгалтерского и налогового учёта.</p>
+<p>4.4. Обработка персональных данных в целях продвижения товаров, работ, услуг допускается только при наличии предварительного согласия Пользователя (ч. 1 ст. 18 Закона № 99-З, ч. 1 ст. 18 Федерального закона от 13.03.2006 № 38-ФЗ «О рекламе»).</p>
+<h2>5. ПОРЯДОК И УСЛОВИЯ ОБРАБОТКИ</h2>
+<p>5.1. Обработка персональных данных осуществляется с использованием средств автоматизации, а также без их использования (при обработке обращений, поступивших в письменной форме).</p>
+<p>5.2. Сбор, запись, систематизация, накопление, хранение, уточнение и извлечение персональных данных граждан Российской Федерации осуществляются с использованием баз данных, находящихся на территории Российской Федерации (ч. 5 ст. 18 Закона № 99-З).</p>
+<p>5.3. Согласие на обработку персональных данных считается предоставленным Пользователем при совершении конклюдентных действий: проставлении отметки в поле «Я ознакомлен(а) и согласен(на) с Политикой обработки персональных данных» и нажатии кнопки отправки формы. Пользователю в каждом месте сбора данных предоставляется возможность ознакомиться с полным текстом Политики.</p>
+<p>5.4. Пользователь вправе в любой момент отозвать согласие на обработку персональных данных, направив письменное обращение на адрес электронной почты Оператора, указанный в разделе 12.</p>
+<p>5.5. Оператор не размещает персональные данные Пользователей в общедоступных источниках и не распространяет их неограниченному кругу лиц.</p>
+<p>5.6. Оператор вправе поручить обработку персональных данных третьему лицу на основании договора, содержащего условия о конфиденциальности и безопасности данных (ч. 3 ст. 6 Закона № 99-З). Лицо, осуществляющее обработку по поручению Оператора, обязано соблюдать принципы и правила обработки, предусмотренные Законом № 99-З.</p>
+<h2>6. ФАЙЛЫ COOKIE И МЕТРИЧЕСКИЕ ПРОГРАММЫ</h2>
+<p>6.1. Сайт использует файлы cookie для обеспечения работоспособности, сохранения настроек и анализа посещаемости.</p>
+<p>6.2. На Сайте используются:</p>
+<p>— технические (необходимые) cookie — обеспечивают работу Сайта и его функций; отключение может привести к некорректной работе Сайта;</p>
+<p>— аналитические cookie — собирают обезличенную статистику посещений.</p>
+<p>6.3. Для анализа посещаемости используется сервис Яндекс.Метрика (ООО «ЯНДЕКС», Российская Федерация), который обрабатывает обезличенные данные о посещениях в соответствии с собственными условиями и политикой конфиденциальности.</p>
+<p>6.4. Пользователь вправе запретить или ограничить приём cookie в настройках своего браузера. При отказе от cookie часть функций Сайта может работать некорректно.</p>
+<p>6.5. Продолжая использовать Сайт и нажимая «Принять все» в уведомлении о cookie, Пользователь соглашается с использованием файлов cookie в указанных целях. Настройки cookie можно изменить в любой момент в уведомлении на Сайте или в браузере.</p>
+<h2>7. ПЕРЕДАЧА ПЕРСОНАЛЬНЫХ ДАННЫХ ТРЕТЬИМ ЛИЦАМ</h2>
+<p>7.1. Оператор не продаёт и не передаёт персональные данные третьим лицам, за исключением случаев:</p>
+<p>— наличия согласия Пользователя;</p>
+<p>— необходимости исполнения договора, стороной которого является Пользователь;</p>
+<p>— требования уполномоченных государственных органов в случаях, предусмотренных законодательством Российской Федерации.</p>
+<p>7.2. Для обеспечения работы Сайта и обработки заявок Оператор может привлекать: провайдера хостинга, сервисы веб-аналитики, сервисы приёма и обработки заявок (CRM), операторов связи и сервисы электронной почты. Указанные лица получают доступ только к тем данным, которые необходимы для оказания соответствующих услуг, и обязаны обеспечивать их конфиденциальность.</p>
+<p>7.3. Трансграничная передача персональных данных Оператором не осуществляется.</p>
+<h2>8. СРОКИ ХРАНЕНИЯ И УНИЧТОЖЕНИЕ</h2>
+<p>8.1. Персональные данные хранятся не дольше, чем этого требуют цели их обработки, если иной срок не установлен законодательством Российской Федерации.</p>
+<p>8.2. Сроки обработки:</p>
+<p>— по заявкам и обращениям — до достижения цели обработки либо до отзыва согласия, но не более 1 (одного) года с момента последнего обращения;</p>
+<p>— по договорам — в течение срока действия договора и 5 (пяти) лет после его прекращения (в соответствии с требованиями к хранению документов бухгалтерского и налогового учёта);</p>
+<p>— по рекламным рассылкам — 3 (три) года с момента получения согласия либо до его отзыва;</p>
+<p>— технические данные и cookie — в течение срока, установленного настройками браузера и сервисов аналитики.</p>
+<p>8.3. При достижении целей обработки, утрате необходимости в их достижении либо отзыве согласия Оператор прекращает обработку и уничтожает персональные данные в срок, не превышающий 30 дней с даты наступления соответствующего события, за исключением случаев, когда обработка должна быть продолжена в силу закона (ч. 5 ст. 21 Закона № 99-З). Уничтожение оформляется актом.</p>
+<h2>9. ПРАВА СУБЪЕКТА ПЕРСОНАЛЬНЫХ ДАННЫХ</h2>
+<p>9.1. Пользователь вправе:</p>
+<p>1) получать информацию, касающуюся обработки его персональных данных, в том числе сведения о правовых основаниях, целях, способах и сроках обработки, о лицах, которым могут быть переданы данные;</p>
+<p>2) требовать уточнения своих персональных данных, их блокирования или уничтожения, если данные являются неполными, устаревшими, неточными, незаконно полученными или не являются необходимыми для заявленной цели обработки;</p>
+<p>3) отозвать согласие на обработку персональных данных;</p>
+<p>4) обжаловать действия или бездействие Оператора в Роскомнадзоре или в судебном порядке.</p>
+<p>9.2. Обращение направляется на адрес электронной почты Оператора, указанный в разделе 12, и должно содержать сведения, позволяющие идентифицировать субъекта персональных данных, и подпись (для обращения в письменной форме). Обращение может быть направлено в форме электронного документа, подписанного электронной подписью.</p>
+<p>9.3. Оператор рассматривает обращения и предоставляет ответ в срок, не превышающий 10 (десяти) рабочих дней с даты получения обращения (ч. 2 ст. 20 Закона № 99-З), если иной срок не установлен законом.</p>
+<h2>10. МЕРЫ ПО ОБЕСПЕЧЕНИЮ БЕЗОПАСНОСТИ ПЕРСОНАЛЬНЫХ ДАННЫХ</h2>
+<p>10.1. Оператор принимает необходимые правовые, организационные и технические меры для защиты персональных данных от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, предоставления, распространения и иных неправомерных действий (ст. 19 Закона № 99-З), в том числе:</p>
+<p>— определяет угрозы безопасности персональных данных при их обработке;</p>
+<p>— назначает лицо, ответственное за организацию обработки персональных данных;</p>
+<p>— применяет организационные и технические меры, включая ограничение доступа, использование защищённых каналов связи, резервное копирование, учёт носителей и контроль доступа к информационным системам;</p>
+<p>— обеспечивает своевременное обнаружение фактов несанкционированного доступа и принимает меры по устранению их последствий;</p>
+<p>— осуществляет внутренний контроль соответствия обработки законодательству Российской Федерации.</p>
+<p>10.2. Оператор осуществляет уведомление уполномоченного органа по защите прав субъектов персональных данных (Роскомнадзор) об обработке персональных данных в порядке, установленном ст. 22 Закона № 99-З.</p>
+<h2>11. ИЗМЕНЕНИЕ ПОЛИТИКИ</h2>
+<p>11.1. Оператор вправе вносить изменения в Политику. Актуальная редакция размещается на Сайте по адресу https://rdt-it.by/legal/ и вступает в силу с момента опубликования, если иное не указано в новой редакции.</p>
+<p>11.2. Действующая редакция: 28.11.2026.</p>
+<h2>12. СВЕДЕНИЯ ОБ ОПЕРАТОРЕ</h2>
+<p>Полное наименование: Общество с ограниченной ответственностью «РДТ-ГРУПП»</p>
+<p>Сокращённое наименование: ООО «РДТ-ГРУПП»</p>
+<p>УНП: 791280218</p>
+<p></p>
+<p>Юридический адрес: 223610, г. Слуцк, ул. Ленина, 292Е, пом. 1</p>
+<p>Адрес для обращений: 223610, г. Слуцк, ул. Ленина, 292Е, пом. 1</p>
+</main>
+<footer class="aiva-footer2" id="aiva-footer2">
+  <div class="aiva-footer2__inner">
+    <img class="aiva-footer2__logo" src="../img/dara-it/logo_dara_it_header_256.webp" alt="RDT-IT.by" width="90" height="90">
+    <div class="aiva-footer2__brand">
+      <div>Автоматизация бизнеса, производства, склада, логистики под ключ.</div>
+      <div>Разработка ПО с соблюдением законодательства РБ и РФ</div>
+      <div>Создание сайтов, приложений, CRM.</div>
+      <div>Создание Ai сотрудников, агентов бизнес-ассистентов, оркестрация ИИ-агентов</div>
+    </div>
+    <div class="aiva-footer2__contacts">
+      <div>e-mail: <a href="mailto:rdtgroup@mail.ru">rdtgroup@mail.ru</a></div>
+      <div>Адрес: 223610, г. Слуцк,<br>пр-кт&nbsp;Космонавтов,&nbsp;41А,&nbsp;кв.&nbsp;66</div>
+    </div>
+  </div>
+  <div class="aiva-footer2__copy">(С) 2026 RDT-IT.by</div>
+</footer>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    window.RDT_YM_ID = 115083277;
+    ym(115083277, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115083277" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</body>
+</html>
